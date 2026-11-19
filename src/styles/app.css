@@ -871,6 +871,24 @@ textarea.encounter-edit__input { resize: vertical; min-height: 6rem; }
   font-size: 0.875rem;
   margin-top: var(--space-4);
 }
+.home__opt {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  justify-content: center;
+  margin-top: var(--space-5);
+  font-size: 0.875rem;
+  color: var(--color-text-dim);
+}
+.home__opt input { width: 1rem; height: 1rem; accent-color: var(--color-primary); }
+.home__opt-note {
+  max-width: 32rem;
+  margin: var(--space-1) auto 0;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--color-text-dim);
+  opacity: 0.8;
+}
 .home__import-btn {
   display: inline-flex;
   align-items: center;

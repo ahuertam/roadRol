@@ -93,7 +93,7 @@ para IndexedDB.
 - **Storage**: IndexedDB — stores `characters`, `games`, `packs`
 - **Router**: hash router propio (~65 líneas)
 - **PWA**: `vite-plugin-pwa` + workbox
-- **Imágenes**: librería local precacheada + Pollinations bajo demanda
+- **Imágenes**: librería local precacheada + Pollinations bajo demanda (se puede apagar: nada sale del dispositivo)
 
 ---
 

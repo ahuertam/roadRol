@@ -4,7 +4,7 @@ import { listGames, listCharacters, saveGame, deleteGame } from '../../core/stor
 import { downloadJSON, readJSONFile } from '../../core/importExport.js'
 import { importPackFromJSON } from '../../core/packs.js'
 import { getSystem, getSetting } from '../../modules/index.js'
-import { imageFor, fallbackGradient } from '../../core/images.js'
+import { imageFor, fallbackGradient, dynamicImagesEnabled, setDynamicImagesEnabled } from '../../core/images.js'
 import { escapeHtml } from '../../core/escape.js'
 import { newId } from '../../core/id.js'
 
@@ -36,22 +36,13 @@ export async function renderHome(params, container) {
   const [games, characters] = await Promise.all([listGames(), listCharacters()])
 
   // Pre-computar imagen para cada game (cachea library internamente)
-  const gameImages = {}
-  await Promise.all(games.map(async g => {
-    gameImages[g.id] = await imageFor({
-      id: g.id,
-      name: g.name,
-      title: g.name,
-      brief: g.mission?.brief || '',
-      system: g.system,
-      setting: g.setting
-    })
-  }))
+  const gameImages = await computeGameImages(games)
 
   const state = {
     games,
     characters,
     gameImages,
+    dynamicImages: dynamicImagesEnabled(),
     importMessage: null
   }
 
@@ -114,6 +105,14 @@ export async function renderHome(params, container) {
         paint()
       })
     }
+
+    // Imágenes dinámicas: mandan el título a un servicio externo
+    container.querySelector('[data-dynamic-images]')?.addEventListener('change', async (e) => {
+      setDynamicImagesEnabled(e.target.checked)
+      state.dynamicImages = e.target.checked
+      state.gameImages = await computeGameImages(state.games)
+      paint()
+    })
 
     // Borrar mensaje
     container.querySelector('[data-action="dismiss-msg"]')?.addEventListener('click', () => {
@@ -187,8 +186,34 @@ function renderView(state) {
       ${activeGames.length === 0 && finishedGames.length === 0 ? `
         <p class="home__hint">Aún no hay partidas. Crea una con "Nueva partida" o importa un JSON.</p>
       ` : ''}
+
+      <label class="home__opt">
+        <input type="checkbox" data-dynamic-images ${state.dynamicImages ? 'checked' : ''} />
+        <span>Imágenes generadas</span>
+      </label>
+      <p class="home__opt-note">
+        Con las generadas activadas, el título de cada encuentro se envía a
+        pollinations.ai para crear la imagen. Apagadas, todo se queda en el
+        dispositivo: solo la librería local y los degradados.
+      </p>
     </main>
   `
+}
+
+/** Imagen de cada partida. Se recalcula cuando cambia el ajuste de imágenes dinámicas. */
+async function computeGameImages(games) {
+  const out = {}
+  await Promise.all(games.map(async (g) => {
+    out[g.id] = await imageFor({
+      id: g.id,
+      name: g.name,
+      title: g.name,
+      brief: g.mission?.brief || '',
+      system: g.system,
+      setting: g.setting
+    })
+  }))
+  return out
 }
 
 function renderGameCard(game, allCharacters, img) {

@@ -241,7 +241,53 @@ try {
   await sleep(1200)
   check('la partida vuelve a abrir sin error', !(await evaluate(`document.querySelector('#app').innerHTML`)).includes('Error:'))
 
-  // ---- 7. Sin errores JS en consola ----
+  // ---- 7. Iconos de la PWA ----
+  console.log('\niconos')
+  const manifest = await evaluate(`fetch('/manifest.webmanifest').then(r => r.json())`)
+  check('el manifest declara el PNG de 192',
+    manifest.icons.some(i => i.src.includes('icon-192.png') && i.sizes === '192x192'))
+  check('el manifest declara el PNG de 512',
+    manifest.icons.some(i => i.src.includes('icon-512.png') && i.sizes === '512x512'))
+  check('el manifest declara un icono maskable',
+    manifest.icons.some(i => (i.purpose || '').includes('maskable')))
+  check('el apple-touch-icon es PNG (iOS no acepta SVG)',
+    await evaluate(`document.querySelector('link[rel="apple-touch-icon"]')?.getAttribute('href')?.endsWith('.png')`) === true)
+  check('el PNG del apple-touch-icon se sirve',
+    await evaluate(`fetch('/icons/apple-touch-icon.png').then(r => r.status)`) === 200)
+
+  // ---- 8. Ajuste de imágenes dinámicas ----
+  console.log('\najuste de imágenes dinámicas')
+  await evaluate(`location.hash = '#/'`)
+  await sleep(1200)
+  check('la home tiene el interruptor',
+    await evaluate(`!!document.querySelector('[data-dynamic-images]')`) === true)
+  check('viene activado por defecto',
+    await evaluate(`document.querySelector('[data-dynamic-images]').checked`) === true)
+  check('la home avisa de lo que sale del dispositivo',
+    (await evaluate(`document.querySelector('#app').innerHTML`)).includes('pollinations.ai'))
+
+  await evaluate(`
+    (() => {
+      const cb = document.querySelector('[data-dynamic-images]')
+      cb.checked = false
+      cb.dispatchEvent(new Event('change'))
+    })()
+  `)
+  await sleep(900)
+  check('el ajuste apagado se guarda',
+    await evaluate(`localStorage.getItem('roadrol.dynamicImages')`) === 'off')
+  await evaluate(`
+    (() => {
+      const cb = document.querySelector('[data-dynamic-images]')
+      cb.checked = true
+      cb.dispatchEvent(new Event('change'))
+    })()
+  `)
+  await sleep(600)
+  check('se puede volver a activar',
+    await evaluate(`localStorage.getItem('roadrol.dynamicImages')`) === 'on')
+
+  // ---- 9. Sin errores JS en consola ----
   check('sin errores JS capturados', consoleErrors.length === 0, consoleErrors.join(' | '))
 } catch (err) {
   console.error('\nE2E roto:', err.message)

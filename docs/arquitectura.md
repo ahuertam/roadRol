@@ -103,6 +103,9 @@ Tres capas con degradado, ver [imagenes.md](imagenes.md).
 2. **Pollinations** — URL generada bajo demanda si no hay match en la librería
 3. **Gradient CSS** — fallback determinista, nunca falla
 
+La capa 2 manda el título del encuentro a un tercero. Hay un interruptor en
+Home para apagarla; apagada, nada sale del dispositivo.
+
 ## PWA
 
 `vite-plugin-pwa` genera un service worker workbox en build.
@@ -122,8 +125,6 @@ Cosas que se saben que están mal o son frágiles, con su detonante:
 |---|---|---|
 | `confirm()`/`alert()` nativos | UX pobre en móvil, bloquea el hilo | Si se nota en uso real → modal custom |
 | Gallery repinta en cada keystroke del search | Con >100 personajes se nota | Si la galería crece |
-| E2E cubre 3 flujos, no la app entera | Escribir un E2E por pantalla no escala | Si se toca mucho el render |
+| E2E cubre 4 flujos, no la app entera | Escribir un E2E por pantalla no escala | Si se toca mucho el render |
 | Sin CSP | Cualquier XSS puede leer las prefs de localStorage | Antes de aceptar packs de terceros |
-| Iconos SVG en manifest | iOS no soporta SVG → hace screenshot al instalar | Antes de publicar: iPhone es la plataforma principal |
 | `SYNONYMS` en `images.js` ajustados a mano a los packs actuales | Nuevos packs con otro vocabulario necesitan ampliarlo | Al importar packs nuevos |
-| Títulos de encuentros sendos a `image.pollinations.ai` | Fuga de datos a un tercero, sin aviso ni opt-out | Al publicar |
