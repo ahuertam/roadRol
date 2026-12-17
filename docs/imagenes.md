@@ -9,6 +9,13 @@ de mejor a peor. Nunca se ve roto.
 3. Gradient CSS       color determinista del nombre → instantáneo, siempre
 ```
 
+**La capa 2 se puede apagar.** Manda el título del encuentro a
+`pollinations.ai`, o sea a un tercero: la app promete "todo local en el
+dispositivo", así que en Home hay un interruptor (*Imágenes generadas*) con la
+explicación de qué sale y qué no. Apagado, solo quedan la librería local y los
+degradados — y nada sale del dispositivo. El ajuste vive en `localStorage`
+(`roadrol.dynamicImages`) y lo lee `core/images.js`.
+
 ## 1. Librería local
 
 `public/images/library/manifest.json` mapea cada imagen a sus tags semánticos.

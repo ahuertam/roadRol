@@ -52,8 +52,8 @@ caché, validación modal).
 
 ## Fase 9 · multijugador (pendiente)
 
-El README promete "comparte la partida por enlace" y hoy no existe: la ruta
-`#/player` es un placeholder.
+El README ya no promete "compartir por enlace" (la promesa se quitó al no
+existir la funcionalidad): la ruta `#/player` es un placeholder.
 
 Dos caminos, que no son la misma cosa:
 
@@ -87,9 +87,18 @@ sistema.
    user, u Ollama/local) y rehacer los prompts por sistema.
 2. **¿Multijugador?** PeerJS o enlace con código. Y si entra, rompe la promesa
    "sin backend".
-3. **Iconos PNG** — el manifest solo declara SVG. iOS Safari no acepta SVG en
-   `apple-touch-icon`: al instalar en iPhone sale el screenshot de la página.
-   Es la plataforma principal de "mobile-first".
+
+## Pulido de plataforma (hecho)
+
+- **Iconos PNG** — el manifest declara 192, 512 y un 512 *maskable* a sangre,
+  más el `apple-touch-icon` de 180. Antes solo había SVG, que iOS Safari no
+  acepta en el apple-touch-icon: al instalar en iPhone salía el screenshot de
+  la página. `public/icons/icon.svg` sigue siendo la fuente de verdad;
+  `scripts/make-icons.mjs` genera los PNG.
+- **Privacidad de las imágenes** — la capa dinámica manda el título del
+  encuentro a `pollinations.ai`. Home tiene un interruptor con la explicación
+  de qué sale del dispositivo; apagado, solo quedan la librería local y los
+  degradados.
 
 ---
 

@@ -21,6 +21,7 @@ node scripts/test-regressions.mjs    # bugs de P0 (ver abajo)
 node scripts/test-image-matching.mjs # matching entity→imagen, 10 casos
 node scripts/test-game-views.mjs     # render de la pantalla de partida
 node scripts/generate-image-library.mjs  # descarga la librería de imágenes
+node scripts/make-icons.mjs          # PNG de los iconos a partir del SVG
 ```
 
 ## Checks que existen
@@ -74,7 +75,9 @@ concreta. Con eslint: `no-unused-vars` y `no-undef` además de la sintaxis.
 `npm run e2e` arranca un Chrome headless, lo conecta por CDP y comprueba los
 flujos que los checks de Node no ven: la app monta, una partida importada a
 mano se abre sin reventar, el SAN se edita en línea en la galería y se guarda,
-y no hay errores JS en consola.
+los 13 packs de ejemplo se importan, el manifest lleva los iconos PNG y el
+interruptor de imágenes dinámicas guarda el ajuste. También comprueba que no
+haya errores JS en consola.
 
 Necesita el build servido en otra terminal:
 
@@ -84,8 +87,29 @@ npm run preview -- --port 4173 &
 npm run e2e
 ```
 
+Si el puerto 4173 está ocupado por otro proyecto, usa otro y avisa:
+
+```bash
+npm run preview -- --port 4175 &
+ROADROL_URL=http://localhost:4175 npm run e2e
+```
+
 Chrome se busca en las rutas habituales; si está en otro sitio, define
 `CHROME_PATH`.
+
+## Iconos de la PWA
+
+`public/icons/icon.svg` es la fuente de verdad. Los PNG (192, 512, 512
+maskable y el apple-touch-icon de 180) se generan a partir de él:
+
+```bash
+node scripts/make-icons.mjs
+```
+
+Usa Chrome headless por CDP (mismo patrón que el E2E). El `maskable` sale a
+sangre (sin esquinas redondeadas) porque la plataforma recorta el fondo; los
+otros llevan las esquinas transparentes. Si cambias el SVG, regenera y commitea
+los PNG — el manifest los declara y el SW los precachea.
 
 ## CI
 

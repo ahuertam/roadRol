@@ -288,6 +288,26 @@ export function fallbackGradient(seed) {
 
 // ---- API pública ----
 
+// ponytail: la imagen dinámica manda el título del encuentro a un servicio
+// externo (pollinations.ai). La app promete "todo local", así que esto se
+// puede apagar. Con las imágenes dinámicas apagadas solo queda la librería
+// local y el degradado — nada sale del dispositivo.
+const DYNAMIC_KEY = 'roadrol.dynamicImages'
+
+export function dynamicImagesEnabled() {
+  try {
+    return localStorage.getItem(DYNAMIC_KEY) !== 'off'
+  } catch {
+    return true
+  }
+}
+
+export function setDynamicImagesEnabled(on) {
+  try {
+    localStorage.setItem(DYNAMIC_KEY, on ? 'on' : 'off')
+  } catch { /* localStorage bloqueado: se queda como estaba */ }
+}
+
 /**
  * Devuelve { url, gradient, source } para una entidad.
  * - source: 'library' | 'dynamic' | 'gradient'
@@ -310,6 +330,9 @@ export async function imageFor(entity, opts = {}) {
   } catch { /* fallback abajo */ }
 
   // Dynamic: Pollinations URL (puede fallar al cargar — gradient lo cubre)
+  if (!dynamicImagesEnabled()) {
+    return { url: null, gradient, source: 'gradient', alt: entity.title || entity.name || '' }
+  }
   const prompt = entity.title || entity.name || entity.brief || 'fantasy scene'
   const seed = hashString(entity.id || prompt) % 100000
   return {

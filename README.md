@@ -2,7 +2,7 @@
 
 PWA mobile-first para dirigir partidas de rol desde el móvil. Pensado para
 viajes largos: el master lleva el teléfono, genera misiones y encuentros desde
-packs, tira dados, edita stats en caliente y comparte la partida por enlace.
+packs, tira dados y edita stats en caliente.
 
 Sin cuentas, sin backend, sin API keys. Todo local en el dispositivo.
 
@@ -75,8 +75,7 @@ Pages) o en localhost.
 
 Fases 0–5, 8 y 10 completas. Las fases 6-7 (generación con IA) se sustituyeron
 por packs de misiones en JSON. Fase 9 (multijugador) pendiente — es también la
-decisión de producto abierta: hoy no existe el "comparte por enlace" que
-promete este README.
+decisión de producto abierta: todavía no hay "compartir por enlace".
 
 Funciona hoy: packs de misiones, wizard de 4 pasos, partida con encuentros
 secuenciales, dados con animación, edición inline de stats y de encounters,
@@ -93,7 +92,7 @@ para IndexedDB.
 - **Storage**: IndexedDB — stores `characters`, `games`, `packs`
 - **Router**: hash router propio (~65 líneas)
 - **PWA**: `vite-plugin-pwa` + workbox
-- **Imágenes**: librería local precacheada + Pollinations bajo demanda
+- **Imágenes**: librería local precacheada + Pollinations bajo demanda (se puede apagar: nada sale del dispositivo)
 
 ---
 

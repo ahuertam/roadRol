@@ -11,13 +11,14 @@ roadRol/
 ├── README.md
 │
 ├── public/                 Se copia tal cual a dist/
-│   ├── icons/icon.svg      Icono de la PWA
+│   ├── icons/              icon.svg (fuente) + PNG 192/512/maskable/apple
 │   ├── images/library/     29 imágenes de fondo + manifest.json con tags
 │   └── samples/            13 packs de misiones de ejemplo (.json)
 │
 ├── scripts/                Herramientas de Node (no forman parte del bundle)
 │   ├── lint.mjs                    Parseo de todos los JS (npm run lint)
 │   ├── e2e.mjs                     E2E en Chrome headless (npm run e2e)
+│   ├── make-icons.mjs              PNG de los iconos a partir del SVG
 │   ├── generate-image-library.mjs   Descarga la librería de Pollinations
 │   ├── test-id.mjs                 Check del UUID en contexto inseguro
 │   ├── test-dice.mjs               Check del parser de dados
