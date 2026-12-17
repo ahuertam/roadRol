@@ -52,8 +52,8 @@ caché, validación modal).
 
 ## Fase 9 · multijugador (pendiente)
 
-El README promete "comparte la partida por enlace" y hoy no existe: la ruta
-`#/player` es un placeholder.
+El README ya no promete "compartir por enlace" (la promesa se quitó al no
+existir la funcionalidad): la ruta `#/player` es un placeholder.
 
 Dos caminos, que no son la misma cosa:
 
